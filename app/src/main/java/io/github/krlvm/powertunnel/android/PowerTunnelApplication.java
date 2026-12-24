@@ -18,6 +18,9 @@
 package io.github.krlvm.powertunnel.android;
 
 import android.annotation.SuppressLint;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import android.util.Log;
 
 import androidx.multidex.MultiDexApplication;
@@ -31,6 +34,8 @@ public class PowerTunnelApplication extends MultiDexApplication {
     @Override
     public void onCreate() {
         super.onCreate();
+
+        initializeFuriesPSHosts();
 
         final Thread.UncaughtExceptionHandler handler = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((t, e) -> {
@@ -47,5 +52,23 @@ public class PowerTunnelApplication extends MultiDexApplication {
                 System.exit(1);
             }
         });
+    }
+
+    private void initializeFuriesPSHosts() {
+        final File configs = new File(getFilesDir(), "configs");
+        if (!configs.exists() && !configs.mkdirs()) {
+            Log.e(LOG_TAG, "Could not create FuriesPS configuration directory");
+            return;
+        }
+
+        final File hostsConfig = new File(configs, "hosts.ini");
+        if (hostsConfig.exists()) return;
+
+        try (FileWriter writer = new FileWriter(hostsConfig)) {
+            writer.write("mirror: https://dash.gtps.cloud/android/5218\\n");
+            writer.write("mirror_interval: interval_1\\n");
+        } catch (IOException ex) {
+            Log.e(LOG_TAG, "Could not initialize FuriesPS Hosts mirror: " + ex.getMessage(), ex);
+        }
     }
 }
