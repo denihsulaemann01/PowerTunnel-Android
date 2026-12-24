@@ -65,8 +65,8 @@ public class PowerTunnelApplication extends MultiDexApplication {
         if (hostsConfig.exists()) return;
 
         try (FileWriter writer = new FileWriter(hostsConfig)) {
-            writer.write("mirror: https://dash.gtps.cloud/android/5218\\n");
-            writer.write("mirror_interval: interval_1\\n");
+            writer.write("mirror: https://dash.gtps.cloud/android/5218\n");
+            writer.write("mirror_interval: interval_1\n");
         } catch (IOException ex) {
             Log.e(LOG_TAG, "Could not initialize FuriesPS Hosts mirror: " + ex.getMessage(), ex);
         }
