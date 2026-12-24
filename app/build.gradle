@@ -25,11 +25,11 @@ android {
     ndkVersion '22.1.7171670'
 
     defaultConfig {
-        applicationId 'io.github.krlvm.powertunnel.android'
+        applicationId 'id.furiesps.tunnel'
         minSdkVersion 16
         targetSdkVersion 30
-        versionCode 111
-        versionName "2.6.3"
+        versionCode 112
+        versionName "1.0.0"
         multiDexEnabled true
 
         externalNativeBuild {
@@ -68,7 +68,7 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
-            applicationIdSuffix ".dev"
+            applicationIdSuffix ""
         }
     }
 }
